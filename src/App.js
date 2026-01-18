@@ -1,23 +1,38 @@
-import logo from './logo.svg';
+// les imports des composants
 import './App.css';
+import Name from './components/Name';
+import Price from './components/Price';
+import Description from './components/Description';
+import ImageURL from './components/ImageURL';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import Button from 'react-bootstrap/Button';
+import Card from 'react-bootstrap/Card';
+import imgProfile from './assets/photo profil.jpg'
 
+// Affichage du nom ou non !!!
 function App() {
+  const userName ="Aziz BOUSSEMA"
   return (
+    // les cards de bootstrap
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+       <Card style={{ width: '20rem' }}>
+        {/* appel image */}
+      <ImageURL/>
+      <Card.Body>
+        {/* appel name */}
+        <Card.Title><Name/></Card.Title>
+        <Card.Text>
+          {/* appel la description */}
+         <Description/>
+        </Card.Text>
+        {/* appel le prix */}
+        <Button variant="dark"><Price/></Button>
+        
+      </Card.Body>
+    </Card>
+    {/* Affichage message */}
+      {userName? `Hello ${userName}` : "Hello, there!"}
+      {userName && <img src={imgProfile} alt='profile'/>}
     </div>
   );
 }
